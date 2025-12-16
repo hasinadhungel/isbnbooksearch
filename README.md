@@ -1,36 +1,112 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 📚 BookLens - ISBN Book Search App
 
-## Getting Started
+A beautiful, full-stack web application that allows users to search for book information using ISBN numbers. Built with Next.js for both frontend and backend, featuring a warm, bookstore-inspired design.
 
-First, run the development server:
+## Features
+- ISBN Lookup : serach by isbn-10 or isbn-13
+- Multiple Data Sources: Data from Google Books and Open Library APIs
+- Error Handling: Helpful error messages
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+
+## 🚀 Live Demo
+
+[View Live Demo](https://your-deployment-url.vercel.app) *(Add your deployment URL)*
+
+## Tech Stack
+
+### Frontend : Next.js 15, TypeScript, Tailwind CSS
+
+### Backend : Next.js API Routes, Google Books API, Open Library API
+
+## 📦 Installation
+
+1. Clone the repository
+   git clone https://github.com/yourusername/icbn.git
+   cd icbn
+
+2. Install dependencies
+   npm install
+
+3. Run the development server
+   npm run dev
+
+4. Open in browser
+   Navigate to [http://localhost:3000](http://localhost:3000)
+
+##  Environment Variables
+No environment variables are required for basic functionality. The app uses public APIs that don't require authentication.
+
+Optional:
+env
+# Add Google Books API key for higher rate limits (optional)
+GOOGLE_BOOKS_API_KEY=your_api_key_here
+
+
+## 📁 Project Structure
+
+```
+src/
+├── app/
+│   ├── api/
+│   │   └── isbn/
+│   │       └── [isbn]/
+│   │           └── route.ts    # ISBN lookup API endpoint
+│   ├── globals.css             # Global styles & CSS variables
+│   ├── layout.tsx              # Root layout with fonts
+│   └── page.tsx                # Main page component
+├── components/
+│   ├── BookCard.tsx            # Book details display
+│   ├── ErrorDisplay.tsx        # Error state component
+│   ├── Footer.tsx              # Page footer
+│   ├── Header.tsx              # App header with logo
+│   ├── LoadingSkeleton.tsx     # Loading state
+│   └── SearchBar.tsx           # ISBN input component
+└── types/
+    └── book.ts                 # TypeScript type definitions
+```
+Api Endpoint
+### GET /api/isbn/[isbn]
+
+Fetch book information by ISBN.
+
+Parameters:
+- isbn (string): ISBN-10 or ISBN-13
+
+Response Example:
+
+{
+  "success": true,
+  "data": {
+    "isbn": "9780141439518",
+    "title": "Pride and Prejudice",
+    "authors": ["Jane Austen"],
+    "publisher": "Penguin Classics",
+    "publishedDate": "2003",
+    "description": "...",
+    "pageCount": 480,
+    "categories": ["Fiction", "Classics"],
+    "thumbnail": "https://...",
+    "language": "en",
+    "previewLink": "https://...",
+    "infoLink": "https://..."
+  },
+  "source": "Google Books"
+}
+
+
+**Error Response:**
+```json
+{
+  "success": false,
+  "error": "Book not found. Please check the ISBN and try again."
+}
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🚢 Deployment
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Vercel (Recommended)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Push your code to GitHub
+2. Import the project in [Vercel](https://vercel.com)
+3. Deploy with default settings
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
