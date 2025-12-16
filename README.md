@@ -10,7 +10,7 @@ A beautiful, full-stack web application that allows users to search for book inf
 
 ## 🚀 Live Demo
 
-[View Live Demo](https://your-deployment-url.vercel.app) *(Add your deployment URL)*
+[View Live Demo](https://isbnbooksearch.vercel.app/) *(Add your deployment URL)*
 
 ## Tech Stack
 
@@ -21,7 +21,7 @@ A beautiful, full-stack web application that allows users to search for book inf
 ## 📦 Installation
 
 1. Clone the repository
-   git clone https://github.com/yourusername/icbn.git
+   git clone git@github.com:hasinadhungel/isbnbooksearch.git
    cd icbn
 
 2. Install dependencies
@@ -31,7 +31,7 @@ A beautiful, full-stack web application that allows users to search for book inf
    npm run dev
 
 4. Open in browser
-   Navigate to [http://localhost:3000](http://localhost:3000)
+   Navigate to [http://localhost:3000](https://isbnbooksearch.vercel.app/)
 
 ##  Environment Variables
 No environment variables are required for basic functionality. The app uses public APIs that don't require authentication.
